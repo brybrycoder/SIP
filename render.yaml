@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: smartspend-api
+    env: docker
+    region: singapore
+    plan: free
+    rootDir: .
+    dockerfilePath: apps/api/Dockerfile
+    envVars:
+      - key: PORT
+        value: 3000
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: FRONTEND_ORIGIN
+        sync: false
