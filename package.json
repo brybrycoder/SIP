@@ -1,0 +1,20 @@
+{
+  "name": "smartspend-monorepo",
+  "private": true,
+  "version": "0.0.1",
+  "workspaces": [
+    "apps/api",
+    "apps/web",
+    "packages/shared"
+  ],
+  "scripts": {
+    "dev:api": "npm --workspace apps/api run start:dev",
+    "dev:web": "npm --workspace apps/web run dev",
+    "build": "npm --workspace apps/api run build && npm --workspace apps/web run build",
+    "lint": "npm --workspace apps/api run lint && npm --workspace apps/web run lint",
+    "test": "npm --workspace apps/api run test",
+    "test:api": "npm --workspace apps/api run test",
+    "test:api:e2e": "npm --workspace apps/api run test:e2e"
+  }
+}
+
